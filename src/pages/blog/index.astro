@@ -1,0 +1,33 @@
+---
+import { getCollection } from "astro:content";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
+---
+
+<BaseLayout title="文章 - 丘志杨">
+  <Header />
+  <main class="page-shell">
+    <div class="page-heading">
+      <p class="eyebrow">Blog</p>
+      <h1>技术文章与踩坑记录</h1>
+      <p>记录 Agent 工程、RAG、前端复杂交互、部署与效率工具建设过程中的关键问题。</p>
+    </div>
+    <div class="article-list wide">
+      {
+        posts.map((post) => (
+          <a class="article-row" href={`/blog/${post.slug}`}>
+            <span>{post.data.pubDate.toLocaleDateString("zh-CN")}</span>
+            <strong>{post.data.title}</strong>
+            <p>{post.data.description}</p>
+          </a>
+        ))
+      }
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

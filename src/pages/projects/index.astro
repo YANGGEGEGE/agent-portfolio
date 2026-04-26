@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="项目 - 丘志杨">
+  <Header />
+  <main class="page-shell">
+    <div class="page-heading">
+      <p class="eyebrow">Projects</p>
+      <h1>项目与工程案例</h1>
+      <p>这里优先展示适合面试官快速判断能力的项目：问题背景、技术取舍、我的角色、工程结果。</p>
+    </div>
+    <div class="project-grid">
+      {
+        projects.map((project) => (
+          <ProjectCard
+            title={project.data.title}
+            subtitle={project.data.subtitle}
+            role={project.data.role}
+            stack={project.data.stack}
+            highlight={project.data.highlight}
+            href={`/projects/${project.slug}`}
+          />
+        ))
+      }
+    </div>
+  </main>
+  <Footer />
+</BaseLayout>

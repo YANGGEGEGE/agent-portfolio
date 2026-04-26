@@ -1,0 +1,39 @@
+---
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { privateRepoPolicy, profile } from "@/data/profile";
+---
+
+<BaseLayout title="关于 - 丘志杨">
+  <Header />
+  <main class="page-shell">
+    <section class="page-heading">
+      <p class="eyebrow">About</p>
+      <h1>关于我</h1>
+      <p>{profile.summary}</p>
+    </section>
+
+    <section class="content-page">
+      <h2>职业定位</h2>
+      <p>
+        我当前的主线是从前端研发扩展到 Agent / AI 工程，重点关注企业场景中的研发提效、协作提效、
+        流程治理和知识沉淀。相比单纯调 API，我更关注 Agent 在真实系统里的上下文、工具边界、流式体验、
+        权限控制、可观测性和长期维护成本。
+      </p>
+
+      <h2>公开仓库策略</h2>
+      <p>GitHub 不追求把所有东西都公开。对面试官有价值的是可运行、可解释、边界清楚的工程证据。</p>
+      <ul>
+        {privateRepoPolicy.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <h2>联系方式</h2>
+      <p>
+        GitHub:
+        <a href={profile.github} target="_blank" rel="noreferrer">{profile.github}</a>
+      </p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>

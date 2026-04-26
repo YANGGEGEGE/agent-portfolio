@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from "astro:content";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export async function getStaticPaths() {
+  const posts = await getCollection("blog");
+  return posts.map((post) => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={`${post.data.title} - 丘志杨`} description={post.data.description}>
+  <Header />
+  <main class="page-shell">
+    <article class="content-page">
+      <p class="eyebrow">{post.data.pubDate.toLocaleDateString("zh-CN")}</p>
+      <h1>{post.data.title}</h1>
+      <p class="lead">{post.data.description}</p>
+      <ul class="tag-list">
+        {post.data.tags.map((tag) => <li>{tag}</li>)}
+      </ul>
+      <Content />
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>

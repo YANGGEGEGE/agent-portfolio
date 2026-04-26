@@ -1,0 +1,117 @@
+---
+import { getCollection } from "astro:content";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import ProjectCard from "@/components/ProjectCard.astro";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import { profile, publicRepos } from "@/data/profile";
+
+const projects = (await getCollection("projects"))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+const posts = (await getCollection("blog"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime())
+  .slice(0, 3);
+---
+
+<BaseLayout>
+  <Header />
+  <main>
+    <section class="hero-section">
+      <div class="hero-copy">
+        <p class="eyebrow">Agent Engineering · AI Full Stack · Enterprise Productivity</p>
+        <h1>{profile.name}</h1>
+        <p class="hero-title">{profile.title}</p>
+        <p class="hero-summary">{profile.summary}</p>
+        <div class="hero-actions">
+          <a class="button primary" href="/projects">查看项目</a>
+          <a class="button secondary" href="/blog">阅读文章</a>
+          <a class="button ghost" href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </div>
+      <aside class="hero-panel" aria-label="个人概览">
+        <img src={profile.avatar} alt="丘志杨 GitHub 头像" width="112" height="112" />
+        <div>
+          {profile.signals.map((item) => (
+            <div class="signal-row">
+              <span>{item.label}</span>
+              <strong>{item.value}</strong>
+            </div>
+          ))}
+        </div>
+      </aside>
+    </section>
+
+    <section class="band">
+      <div class="section-heading">
+        <p class="eyebrow">Focus</p>
+        <h2>我现在主攻的能力面</h2>
+      </div>
+      <div class="focus-grid">
+        {profile.focus.map((item) => <span>{item}</span>)}
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-heading split">
+        <div>
+          <p class="eyebrow">Projects</p>
+          <h2>代表项目</h2>
+        </div>
+        <a href="/projects">全部项目</a>
+      </div>
+      <div class="project-grid">
+        {
+          projects.map((project) => (
+            <ProjectCard
+              title={project.data.title}
+              subtitle={project.data.subtitle}
+              role={project.data.role}
+              stack={project.data.stack}
+              highlight={project.data.highlight}
+              href={`/projects/${project.slug}`}
+            />
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="band two-column">
+      <div>
+        <div class="section-heading">
+          <p class="eyebrow">Writing</p>
+          <h2>技术记录</h2>
+        </div>
+        <div class="article-list">
+          {
+            posts.map((post) => (
+              <a class="article-row" href={`/blog/${post.slug}`}>
+                <span>{post.data.pubDate.toLocaleDateString("zh-CN")}</span>
+                <strong>{post.data.title}</strong>
+                <p>{post.data.description}</p>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+      <div>
+        <div class="section-heading">
+          <p class="eyebrow">Public GitHub</p>
+          <h2>公开展示仓库</h2>
+        </div>
+        <div class="repo-list">
+          {
+            publicRepos.map((repo) => (
+              <a href={repo.href} target="_blank" rel="noreferrer">
+                <strong>{repo.name}</strong>
+                <span>{repo.note}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
