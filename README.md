@@ -7,7 +7,11 @@
 - Astro
 - Markdown content collections
 - GitHub
-- Cloudflare Pages
+- GitHub Pages
+
+## 在线地址
+
+https://yanggegege.github.io/agent-portfolio/
 
 ## 本地开发
 
@@ -24,14 +28,13 @@ npm run build
 
 ## 免费部署
 
-推荐使用 Cloudflare Pages：
+当前使用 GitHub Pages：
 
-- Framework preset: Astro
-- Build command: `npm run build`
-- Build output directory: `dist`
-- Production branch: `main`
+- 站点源码分支：`main`
+- 静态产物分支：`gh-pages`
+- 线上地址：`https://yanggegege.github.io/agent-portfolio/`
 
-绑定 GitHub 仓库后，每次 push 到 `main` 会自动构建和部署。
+后续可以补 GitHub Actions 自动化；当前先用 `gh-pages` 分支保证免费上线。
 
 ## 仓库公开策略
 
