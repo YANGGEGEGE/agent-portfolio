@@ -1,0 +1,13 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="description" content="个人作品集、技术博客与 Agent 工程实践记录。"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v5.18.1"><meta property="og:title" content="WPS CoWork Agent 链路梳理 - 丘志杨"><meta property="og:description" content="个人作品集、技术博客与 Agent 工程实践记录。"><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>WPS CoWork Agent 链路梳理 - 丘志杨</title><link rel="stylesheet" href="/agent-portfolio/_astro/about.CyR1g3ES.css"></head> <body>  <header class="site-header"> <a class="brand" href="/" aria-label="回到首页"> <span class="brand-mark">YZ</span> <span>丘志杨</span> </a> <nav class="nav" aria-label="主导航"> <a href="/"> 首页 </a><a href="/projects"> 项目 </a><a href="/blog"> 文章 </a><a href="/about"> 关于 </a> </nav> </header> <main class="page-shell"> <article class="content-page"> <p class="eyebrow">公司项目经验抽象</p> <h1>WPS CoWork Agent 链路梳理</h1> <p class="lead">围绕 CoWork/KSO-Agent 的前端真实工作，扩展到 Go Agent 后端、流式链路、MCP 工具和 RAG 服务的全链路理解。</p> <div class="meta-line"> <span>前端主责 + 全链路梳理</span> <span>Vue/React / SSE / DataStream / Go / Eino ADK / MCP / RAG</span> </div> <h2 id="背景">背景</h2>
+<p>WPS CoWork 是面向企业协作的 AI Agent 产品，前端需要承接用户意图、文件和云文档上下文，并把模型输出以稳定、低延迟的形式展示出来。随着业务演进，单纯前端视角不足以解释完整系统，需要理解后端 Agent 编排、工具调用和上下文治理。</p>
+<h2 id="方案">方案</h2>
+<p>我把真实前端工作作为基本盘，系统梳理 Go API、Eino ADK、MCP Server、OpenSandbox、Redis Stream 断线恢复、Python RAG 服务和 DataStream/SSE 返回链路之间的关系。</p>
+<h2 id="工程要点">工程要点</h2>
+<ul>
+<li>用户输入、文件上下文、云文档上下文在前端侧被结构化提交。</li>
+<li>Go Agent 编排模型调用、工具选择、MCP 服务和沙箱执行。</li>
+<li>RAG 服务承担企业文档检索增强，减少模型凭空回答。</li>
+<li>DataStream/SSE 承担流式响应、错误恢复和前端渲染体验。</li>
+</ul>
+<h2 id="面试可讲点">面试可讲点</h2>
+<p>重点不是把整个后端说成个人全包，而是从“我负责的前端入口”自然延伸到“我如何理解并参与关键链路”。这类叙事更真实，也更能体现 Agent 工程岗位需要的系统视角。</p>  </article> </main> <footer class="site-footer"> <p>© 2026 丘志杨 · Agent 工程实践记录</p> <a href="https://github.com/YANGGEGEGE" target="_blank" rel="noreferrer">GitHub</a> </footer>  </body></html>

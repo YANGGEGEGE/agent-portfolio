@@ -1,0 +1,12 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="description" content="个人作品集、技术博客与 Agent 工程实践记录。"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="Astro v5.18.1"><meta property="og:title" content="算法可视化面试工具 - 丘志杨"><meta property="og:description" content="个人作品集、技术博客与 Agent 工程实践记录。"><meta property="og:type" content="website"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><title>算法可视化面试工具 - 丘志杨</title><link rel="stylesheet" href="/agent-portfolio/_astro/about.CyR1g3ES.css"></head> <body>  <header class="site-header"> <a class="brand" href="/" aria-label="回到首页"> <span class="brand-mark">YZ</span> <span>丘志杨</span> </a> <nav class="nav" aria-label="主导航"> <a href="/"> 首页 </a><a href="/projects"> 项目 </a><a href="/blog"> 文章 </a><a href="/about"> 关于 </a> </nav> </header> <main class="page-shell"> <article class="content-page"> <p class="eyebrow">公开仓库</p> <h1>算法可视化面试工具</h1> <p class="lead">用 Vue 3 + Vite 把常见算法题拆成分步动画，帮助面试复习时快速理解状态变化。</p> <div class="meta-line"> <span>个人项目</span> <span>Vue 3 / Vite / JavaScript / Visualization</span> </div> <h2 id="背景">背景</h2>
+<p>算法题复习中，很多错误来自状态变化没有看清楚，例如双指针移动、滑动窗口扩张收缩、动态规划表转移。纯文字和代码讲解对部分题目不够直观。</p>
+<h2 id="方案">方案</h2>
+<p>项目用 Vue 3 和 Vite 实现分步动画，把题目执行过程拆成可暂停、可前进、可回看的状态序列。相比静态题解，动画更适合解释“为什么这一步要这么做”。</p>
+<h2 id="工程要点">工程要点</h2>
+<ul>
+<li>把算法执行过程抽象为状态流。</li>
+<li>UI 层只消费状态，不和算法逻辑强耦合。</li>
+<li>适合后续扩展更多题型和面试讲解材料。</li>
+</ul>
+<h2 id="后续优化">后续优化</h2>
+<p>补齐 README、在线演示、题目索引和更清晰的截图后，这个仓库可以作为 GitHub 首页 pinned 项目。</p> <div class="link-row"> <a class="button secondary" href="https://github.com/YANGGEGEGE/algo-viz" target="_blank" rel="noreferrer"> GitHub </a> </div> </article> </main> <footer class="site-footer"> <p>© 2026 丘志杨 · Agent 工程实践记录</p> <a href="https://github.com/YANGGEGEGE" target="_blank" rel="noreferrer">GitHub</a> </footer>  </body></html>
